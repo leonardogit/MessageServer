@@ -7,6 +7,7 @@ public class MensagemDTO {
     private String destinatario;
     private Long numeroDestinatario;
 
+
     public String getMensagem() {
         return mensagem;
     }
