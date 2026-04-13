@@ -1,10 +1,24 @@
 package com.example.demo.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class MensagemDTO {
 
+    @NotBlank(message = "mensagem é obrigatória")
+    @Size(max = 500, message = "mensagem deve ter no máximo 500 caracteres")
     private String mensagem;
+
+    @NotBlank(message = "remetente é obrigatório")
     private String remetente;
+
+    @NotBlank(message = "destinatario é obrigatório")
     private String destinatario;
+
+    @NotNull(message = "numeroDestinatario é obrigatório")
+    @Positive(message = "numeroDestinatario deve ser maior que zero")
     private Long numeroDestinatario;
 
     public String getMensagem() {
@@ -19,7 +33,7 @@ public class MensagemDTO {
         return destinatario;
     }
 
-    public Long getNumeroDestinatario(){
+    public Long getNumeroDestinatario() {
         return numeroDestinatario;
     }
 
@@ -35,7 +49,7 @@ public class MensagemDTO {
         this.destinatario = destinatario;
     }
 
-    public void setNumeroDestinatario(Long numeroDestinatario){
+    public void setNumeroDestinatario(Long numeroDestinatario) {
         this.numeroDestinatario = numeroDestinatario;
     }
 }
